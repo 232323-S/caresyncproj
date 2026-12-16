@@ -29,6 +29,33 @@
 						"type": "DatasetReference"
 					}
 				}
+			},
+			{
+				"name": "Landing to bronz",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Readdata from source",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Caresynce-repo/databricks-caresync/Landing to bronz"
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
