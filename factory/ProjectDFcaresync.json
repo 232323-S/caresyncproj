@@ -1,0 +1,16 @@
+{
+	"name": "ProjectDFcaresync",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "25b2ff70-5c60-44c3-a208-846386429335",
+		"tenantId": "3e2080bd-5aa2-47b8-a7aa-044372f62800"
+	}
+}
