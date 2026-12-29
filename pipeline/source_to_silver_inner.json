@@ -144,11 +144,11 @@
 					"notebookPath": "/Caresynce-repo/databricks-caresync/Landing to bronz",
 					"baseParameters": {
 						"source_system": {
-							"value": "@activity('read table details').output.firstRow.sorce_system",
+							"value": "@activity('read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('read table details').output.firstRow.sorce_system.bronz_table_name",
+							"value": "@activity('read table details').output.firstRow.source_system.bronz_table_name",
 							"type": "Expression"
 						},
 						"landing_timestamp": {
@@ -185,7 +185,7 @@
 					"notebookPath": "/Caresynce-repo/databricks-caresync/bronz to silver",
 					"baseParameters": {
 						"table_name": {
-							"value": "@activity('read table details').output.firstRow.sorce_system.silver_table_name",
+							"value": "@activity('read table details').output.firstRow.source_system.silver_table_name",
 							"type": "Expression"
 						},
 						"landing_timestamp": {
