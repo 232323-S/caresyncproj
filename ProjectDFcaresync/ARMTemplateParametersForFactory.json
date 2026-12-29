@@ -23,6 +23,9 @@
 		"AzureSqlDatabase1_properties_typeProperties_userName": {
 			"value": "Sayali"
 		},
+		"LS_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1216-072742-h3iohh23"
+		},
 		"LS_PostgreSql1_properties_typeProperties_server": {
 			"value": "ep-blue-water-bi4mfsol-pooler.c-5.ap-southeast-1.aws.neon.tech"
 		},

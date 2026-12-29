@@ -31,6 +31,10 @@
 			"type": "string",
 			"defaultValue": "Sayali"
 		},
+		"LS_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1216-072742-h3iohh23"
+		},
 		"LS_PostgreSql1_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "ep-blue-water-bi4mfsol-pooler.c-5.ap-southeast-1.aws.neon.tech"
@@ -154,6 +158,30 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/LS_AzureDatabricks1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureDatabricks",
+				"typeProperties": {
+					"domain": "https://adb-7405618832204568.8.azuredatabricks.net",
+					"accessToken": {
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "AzureKeyVault1",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "databricks-caresync"
+					},
+					"existingClusterId": "[parameters('LS_AzureDatabricks1_properties_typeProperties_existingClusterId')]"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureKeyVault1')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/LS_PostgreSql1')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -226,7 +254,8 @@
 						"defaultValue": "neon_postgres"
 					}
 				},
-				"annotations": []
+				"annotations": [],
+				"lastPublishTime": "2026-12-09T07:58:34Z"
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/sorce')]"
@@ -315,7 +344,8 @@
 				"policy": {
 					"elapsedTimeMetric": {}
 				},
-				"annotations": []
+				"annotations": [],
+				"lastPublishTime": "2026-12-07T07:22:57Z"
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/Source_dataset')]",
