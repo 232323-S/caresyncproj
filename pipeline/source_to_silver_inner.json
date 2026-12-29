@@ -114,7 +114,7 @@
 						"referenceName": "sorce",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": false
+					"firstRowOnly": true
 				}
 			}
 		],
