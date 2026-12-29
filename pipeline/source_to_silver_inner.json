@@ -49,7 +49,7 @@
 				}
 			},
 			{
-				"name": "source_to_landing_ingetion ",
+				"name": "source to landing",
 				"type": "Copy",
 				"dependsOn": [
 					{
@@ -82,12 +82,42 @@
 						},
 						"queryTimeout": "02:00:00"
 					},
-					"enableStaging": false
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
 				},
 				"inputs": [
 					{
 						"referenceName": "Source_dataset",
 						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "destination_dataset",
+						"type": "DatasetReference",
+						"parameters": {
+							"Container": "landing",
+							"Folder": {
+								"value": "@concat(\n    activity('read table details').output.firstRow.source_system,'/',\n    activity('read table details').output.firstRow.source_table_name,\n    '/',\n    variables('start time')\n)",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
